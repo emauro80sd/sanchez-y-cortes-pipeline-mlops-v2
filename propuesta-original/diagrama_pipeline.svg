@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1570 1005" width="1570" height="1005" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Pipeline de MLOps end-to-end — predicción de enfermedades comunes y huérfanas</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="flecha-morada" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b3fa0"/>
+    </marker>
+    <marker id="flecha-roja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+    <style>
+      .tit   { font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .lin   { font-size: 14px; fill: #333333; text-anchor: middle; }
+      .lin-s { font-size: 13.5px; fill: #333333; text-anchor: middle; }
+      .banda { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+      .sub   { font-size: 14px; font-style: italic; text-anchor: end; }
+      .caja-d { fill: #ffffff; stroke: #2f6db5; stroke-width: 1.6; }
+      .caja-v { fill: #ffffff; stroke: #2e8b57; stroke-width: 1.6; }
+      .caja-p { fill: #ffffff; stroke: #d9822b; stroke-width: 1.6; }
+      .conector { stroke: #4a4a4a; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1570" height="1005" fill="#ffffff"/>
+
+  <!-- Título -->
+  <text x="785" y="32" font-size="22" font-weight="700" fill="#1a1a1a" text-anchor="middle">Pipeline de MLOps end-to-end — predicción de enfermedades comunes y huérfanas a partir de síntomas</text>
+
+  <!-- ===================== 1. DISEÑO ===================== -->
+  <rect x="20" y="50" width="1530" height="185" rx="14" fill="#eef4fc" stroke="#9dbce6" stroke-width="1.5"/>
+  <text x="44" y="80" class="banda" fill="#1f4e8c">1 · DISEÑO</text>
+  <text x="1530" y="80" class="sub" fill="#5a7ba6">¿qué problema, con qué datos y bajo qué restricciones?</text>
+
+  <rect x="50" y="95" width="337" height="115" rx="10" class="caja-d"/>
+  <text x="218.5" y="121" class="tit" fill="#1f4e8c">Problema y requisitos</text>
+  <text x="218.5" y="145" class="lin">Apoyo a la decisión clínica: riesgo de</text>
+  <text x="218.5" y="165" class="lin">enfermedad común o huérfana por síntomas</text>
+  <text x="218.5" y="185" class="lin">KPIs: sensibilidad mínima y baja latencia</text>
+
+  <rect x="427" y="95" width="337" height="115" rx="10" class="caja-d"/>
+  <text x="595.5" y="121" class="tit" fill="#1f4e8c">Tipos de datos</text>
+  <text x="595.5" y="145" class="lin">Tabulares: signos vitales y laboratorios</text>
+  <text x="595.5" y="165" class="lin">Síntomas binarios/ordinales, texto clínico</text>
+  <text x="595.5" y="185" class="lin">Series de tiempo y diagnóstico confirmado</text>
+
+  <rect x="804" y="95" width="337" height="115" rx="10" class="caja-d"/>
+  <text x="972.5" y="121" class="tit" fill="#1f4e8c">Restricciones y limitaciones</text>
+  <text x="972.5" y="145" class="lin">Datos sensibles: privacidad (habeas data)</text>
+  <text x="972.5" y="165" class="lin">Explicabilidad exigida por el médico</text>
+  <text x="972.5" y="185" class="lin">Pocos datos y desbalance (huérfanas)</text>
+
+  <rect x="1181" y="95" width="337" height="115" rx="10" class="caja-d"/>
+  <text x="1349.5" y="121" class="tit" fill="#1f4e8c">Arquitectura de la solución</text>
+  <text x="1349.5" y="145" class="lin">Dos rutas de modelado: común / huérfana</text>
+  <text x="1349.5" y="165" class="lin">Servicio contenerizado (Docker + API)</text>
+  <text x="1349.5" y="185" class="lin">Monitoreo y re-entrenamiento continuo</text>
+
+  <line x1="387" y1="152" x2="425" y2="152" class="conector" marker-end="url(#flecha)"/>
+  <line x1="764" y1="152" x2="802" y2="152" class="conector" marker-end="url(#flecha)"/>
+  <line x1="1141" y1="152" x2="1179" y2="152" class="conector" marker-end="url(#flecha)"/>
+
+  <!-- ===================== 2. DESARROLLO ===================== -->
+  <rect x="20" y="268" width="1530" height="437" rx="14" fill="#edf7f0" stroke="#a3d3b2" stroke-width="1.5"/>
+  <text x="44" y="297" class="banda" fill="#1d6b40">2 · DESARROLLO</text>
+  <text x="1530" y="297" class="sub" fill="#4f8a66">pipeline de entrenamiento automatizado, versionado y reproducible</text>
+
+  <!-- Paso de diseño a desarrollo -->
+  <rect x="545" y="238" width="480" height="26" rx="13" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.2"/>
+  <text x="785" y="256" font-size="13.5" fill="#333333" text-anchor="middle">▼  Especificación: requisitos, esquema de datos y métricas objetivo  ▼</text>
+
+  <!-- Fila a -->
+  <rect x="50" y="312" width="270" height="120" rx="10" class="caja-v"/>
+  <text x="185" y="338" class="tit" fill="#1d6b40">Fuentes de datos</text>
+  <text x="185" y="360" class="lin">Historias clínicas (HL7/FHIR)</text>
+  <text x="185" y="379" class="lin">Laboratorios y signos vitales</text>
+  <text x="185" y="398" class="lin">Registros de enfermedades raras</text>
+  <text x="185" y="417" class="lin">Ontologías médicas (HPO, CIE-10)</text>
+
+  <rect x="350" y="312" width="270" height="120" rx="10" class="caja-v"/>
+  <text x="485" y="338" class="tit" fill="#1d6b40">Ingesta y anonimización</text>
+  <text x="485" y="360" class="lin">Extracción batch / streaming</text>
+  <text x="485" y="379" class="lin">Seudonimización y consentimiento</text>
+  <text x="485" y="398" class="lin">Zona cruda → zona curada</text>
+  <text x="485" y="417" class="lin">Versionado de datos</text>
+
+  <rect x="650" y="312" width="270" height="120" rx="10" class="caja-v"/>
+  <text x="785" y="338" class="tit" fill="#1d6b40">Validación de datos</text>
+  <text x="785" y="360" class="lin">Esquema, tipos y rangos</text>
+  <text x="785" y="379" class="lin">Faltantes, duplicados, atípicos</text>
+  <text x="785" y="398" class="lin">Calidad de etiquetas revisada</text>
+  <text x="785" y="417" class="lin">por especialistas</text>
+
+  <rect x="950" y="312" width="270" height="120" rx="10" class="caja-v"/>
+  <text x="1085" y="338" class="tit" fill="#1d6b40">Preparación y features</text>
+  <text x="1085" y="360" class="lin">Limpieza, imputación, encoding</text>
+  <text x="1085" y="379" class="lin">Síntomas → códigos CIE-10/HPO</text>
+  <text x="1085" y="398" class="lin">Partición estratificada por</text>
+  <text x="1085" y="417" class="lin">paciente (sin fuga de datos)</text>
+
+  <rect x="1250" y="312" width="270" height="120" rx="10" class="caja-v"/>
+  <text x="1385" y="338" class="tit" fill="#1d6b40">Feature store</text>
+  <text x="1385" y="360" class="lin">Features versionadas y</text>
+  <text x="1385" y="379" class="lin">reutilizables entre modelos</text>
+  <text x="1385" y="398" class="lin">Mismas transformaciones en</text>
+  <text x="1385" y="417" class="lin">entrenamiento e inferencia</text>
+
+  <line x1="320" y1="372" x2="348" y2="372" class="conector" marker-end="url(#flecha)"/>
+  <line x1="620" y1="372" x2="648" y2="372" class="conector" marker-end="url(#flecha)"/>
+  <line x1="920" y1="372" x2="948" y2="372" class="conector" marker-end="url(#flecha)"/>
+  <line x1="1220" y1="372" x2="1248" y2="372" class="conector" marker-end="url(#flecha)"/>
+
+  <!-- Fila b: entrenamiento (dos rutas) -->
+  <line x1="1385" y1="432" x2="1385" y2="453" class="conector" marker-end="url(#flecha)"/>
+  <rect x="950" y="455" width="570" height="240" rx="12" fill="#f6fbf7" stroke="#2e8b57" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="966" y="477" font-size="14.5" font-weight="700" fill="#1d6b40">Entrenamiento y experimentación (experimentos rastreados)</text>
+
+  <rect x="965" y="488" width="540" height="97" rx="9" fill="#ffffff" stroke="#2e8b57" stroke-width="1.4"/>
+  <text x="1235" y="510" class="tit" fill="#1d6b40" font-size="15.5">Ruta A · Enfermedades comunes (muchos datos)</text>
+  <text x="1235" y="531" class="lin-s">Supervisados: regresión logística (línea base), Random Forest,</text>
+  <text x="1235" y="550" class="lin-s">Gradient Boosting (XGBoost/LightGBM), redes neuronales tabulares</text>
+  <text x="1235" y="569" class="lin-s">Ajuste de hiperparámetros, ponderación de clases y calibración</text>
+
+  <rect x="965" y="592" width="540" height="97" rx="9" fill="#faf5fd" stroke="#7b3fa0" stroke-width="1.4"/>
+  <text x="1235" y="614" class="tit" fill="#6b2d8f" font-size="15.5">Ruta B · Enfermedades huérfanas (pocos datos)</text>
+  <text x="1235" y="635" class="lin-s">Transfer learning desde enfermedades relacionadas, few-shot y</text>
+  <text x="1235" y="654" class="lin-s">similitud de fenotipos (HPO), modelos bayesianos con conocimiento</text>
+  <text x="1235" y="673" class="lin-s">experto, datos sintéticos y aprendizaje federado entre hospitales</text>
+
+  <rect x="510" y="512" width="400" height="125" rx="10" class="caja-v"/>
+  <text x="710" y="538" class="tit" fill="#1d6b40">Evaluación y validación</text>
+  <text x="710" y="562" class="lin">Validación cruzada estratificada / anidada</text>
+  <text x="710" y="581" class="lin">Sensibilidad, PR-AUC y calibración (Brier)</text>
+  <text x="710" y="600" class="lin">Explicabilidad (SHAP) y equidad por subgrupo</text>
+  <text x="710" y="619" class="lin">Validación clínica con especialistas</text>
+
+  <rect x="50" y="512" width="420" height="125" rx="10" class="caja-v"/>
+  <text x="260" y="538" class="tit" fill="#1d6b40">Registro de modelos y metadatos</text>
+  <text x="260" y="562" class="lin">Linaje: versión de datos + código + modelo</text>
+  <text x="260" y="581" class="lin">Model card: métricas y limitaciones</text>
+  <text x="260" y="600" class="lin">Estados: candidato → staging → producción</text>
+  <text x="260" y="619" class="lin">Aprobación humana antes de promover</text>
+
+  <line x1="950" y1="575" x2="912" y2="575" class="conector" marker-end="url(#flecha)"/>
+  <line x1="510" y1="575" x2="472" y2="575" class="conector" marker-end="url(#flecha)"/>
+
+  <!-- ===================== 3. PRODUCCIÓN ===================== -->
+  <rect x="20" y="728" width="1530" height="212" rx="14" fill="#fff5e8" stroke="#f2c48d" stroke-width="1.5"/>
+  <text x="44" y="757" class="banda" fill="#a65e14">3 · PRODUCCIÓN</text>
+  <text x="1462" y="757" class="sub" fill="#b07a3d">despliegue, monitoreo y mejora continua</text>
+
+  <!-- Registro -> CI/CD -->
+  <line x1="280" y1="637" x2="280" y2="770" class="conector" marker-end="url(#flecha)"/>
+  <text x="292" y="720" font-size="13" fill="#444444">modelo aprobado</text>
+
+  <rect x="50" y="772" width="270" height="120" rx="10" class="caja-p"/>
+  <text x="185" y="798" class="tit" fill="#a65e14">CI/CD</text>
+  <text x="185" y="821" class="lin">Pruebas: código, datos y modelo</text>
+  <text x="185" y="840" class="lin">Build de la imagen Docker</text>
+  <text x="185" y="859" class="lin">Push al registro de</text>
+  <text x="185" y="878" class="lin">contenedores (ACR / ECR)</text>
+
+  <rect x="350" y="772" width="270" height="120" rx="10" class="caja-p"/>
+  <text x="485" y="798" class="tit" fill="#a65e14">Despliegue por ambientes</text>
+  <text x="485" y="821" class="lin">dev → staging → producción</text>
+  <text x="485" y="840" class="lin">Shadow → canary → 100 %</text>
+  <text x="485" y="859" class="lin">Rollback a la versión anterior</text>
+  <text x="485" y="878" class="lin">Escalado horizontal (réplicas)</text>
+
+  <rect x="650" y="772" width="270" height="120" rx="10" class="caja-p"/>
+  <text x="785" y="798" class="tit" fill="#a65e14">Servicio de predicción</text>
+  <text x="785" y="821" class="lin">API REST + interfaz web para</text>
+  <text x="785" y="840" class="lin">el médico (en línea)</text>
+  <text x="785" y="859" class="lin">Tamizaje por lotes (batch)</text>
+  <text x="785" y="878" class="lin">Predicción + explicación</text>
+
+  <rect x="950" y="772" width="270" height="120" rx="10" class="caja-p"/>
+  <text x="1085" y="798" class="tit" fill="#a65e14">Monitoreo</text>
+  <text x="1085" y="821" class="lin">Infra: latencia, errores, uptime</text>
+  <text x="1085" y="840" class="lin">Calidad de datos y drift</text>
+  <text x="1085" y="859" class="lin">(PSI, KS, χ², Jensen-Shannon)</text>
+  <text x="1085" y="878" class="lin">Desempeño, sesgo y equidad</text>
+
+  <rect x="1250" y="772" width="270" height="120" rx="10" class="caja-p"/>
+  <text x="1385" y="798" class="tit" fill="#a65e14">Alertas y dashboards</text>
+  <text x="1385" y="821" class="lin">Alertas por umbrales</text>
+  <text x="1385" y="840" class="lin">Análisis de causa raíz</text>
+  <text x="1385" y="859" class="lin">Reportes al equipo clínico</text>
+  <text x="1385" y="878" class="lin">Disparo de re-entrenamiento</text>
+
+  <line x1="320" y1="832" x2="348" y2="832" class="conector" marker-end="url(#flecha)"/>
+  <line x1="620" y1="832" x2="648" y2="832" class="conector" marker-end="url(#flecha)"/>
+  <line x1="920" y1="832" x2="948" y2="832" class="conector" marker-end="url(#flecha)"/>
+  <line x1="1220" y1="832" x2="1248" y2="832" class="conector" marker-end="url(#flecha)"/>
+
+  <!-- Re-entrenamiento: Alertas -> Entrenamiento -->
+  <line x1="1480" y1="772" x2="1480" y2="698" stroke="#c0392b" stroke-width="2.2" stroke-dasharray="6 4" fill="none" marker-end="url(#flecha-roja)"/>
+  <text x="1470" y="720" font-size="13" fill="#c0392b" text-anchor="end">re-entrenamiento: programado, por drift o por caída de desempeño</text>
+
+  <!-- Retroalimentación: Servicio -> Fuentes de datos -->
+  <path d="M785,892 L785,962 L34,962 L34,372 L48,372" stroke="#7b3fa0" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#flecha-morada)"/>
+  <text x="785" y="990" font-size="14" font-style="italic" fill="#7b3fa0" text-anchor="middle">Ciclo de retroalimentación: diagnósticos confirmados por el médico → nuevos datos etiquetados (clave para las enfermedades huérfanas)</text>
+</svg>
