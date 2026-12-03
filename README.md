@@ -5,6 +5,7 @@ Reestructuración de la propuesta de pipeline end-to-end presentada en la semana
 * **Curso:** MLOps · Maestría en Inteligencia Artificial Aplicada · Universidad Icesi
 * **Estudiantes:** Edgar Mauricio Sanchez Duran y Juan Camilo Cortes Jaramillo
 * **Versión de la propuesta:** 2.0.0 (diciembre de 2026). La versión original (1.0.0) se conserva sin cambios en [`propuesta-original/`](propuesta-original/pipeline_mlops.md).
+* **Cambios frente a la versión original:** [CHANGELOG.md](CHANGELOG.md)
 * **Prototipo del servicio de predicción (unidades 1 y 2):** [sanchez-y-cortes-prediccion-de-enfermedades-mlops-U2](https://github.com/emauro80sd/sanchez-y-cortes-prediccion-de-enfermedades-mlops-U2)
 
 > ⚠️ Es la propuesta de un sistema de **apoyo** a la decisión clínica: el sistema sugiere y el médico decide. No reemplaza el diagnóstico médico.
@@ -23,7 +24,8 @@ Reestructuración de la propuesta de pipeline end-to-end presentada en la semana
 10. [Riesgos y mitigaciones](#10-riesgos-y-mitigaciones)
 11. [Relación con las entregas anteriores](#11-relación-con-las-entregas-anteriores)
 12. [Estructura del repositorio](#12-estructura-del-repositorio)
-13. [Referencias](#referencias)
+13. [Control de cambios](#13-control-de-cambios)
+14. [Referencias](#referencias)
 
 ---
 
@@ -520,19 +522,21 @@ Todas las etapas siguen la misma plantilla: **objetivo**, **entradas y salidas**
 | `infra.yaml` | Cambios en `infra/` | `terraform fmt`, `validate` y `plan` en el PR (el plan va como comentario); `apply` en `main` con aprobación | Infraestructura versionada |
 
 ```mermaid
-flowchart LR
-    PR["PR hacia main"] --> C1["Comentario:<br/>CI/CD en acción"]
-    C1 --> T["Lint y pruebas<br/>(unitarias, datos,<br/>comportamiento, API)"]
-    T --> B["Build + Trivy"]
-    B --> C2["Comentario:<br/>CI/CD terminado"]
-    C2 --> M{"Revisión y<br/>aprobaciones"}
-    M -->|merge| I["Imagen con los modelos<br/>de modelos.lock.json"]
-    I --> R["Firma cosign<br/>y push a ACR"]
-    R --> S["Slot staging<br/>+ pruebas de humo"]
-    S --> A{"Aprobación<br/>humana"}
-    A --> K["Canary 10 %"]
-    K --> P["Producción 100 %"]
-    P -.->|"tag vX.Y.Z"| E["Etiqueta estable:<br/>PCs y servidores IPS"]
+flowchart TB
+    subgraph CI["ci.yaml (cada PR)"]
+        direction LR
+        PR["PR hacia main"] --> C1["Comentario:<br/>CI/CD en acción"] --> T["Lint y pruebas<br/>(unitarias, datos,<br/>modelo y API)"] --> B["Build<br/>+ Trivy"] --> C2["Comentario:<br/>CI/CD terminado"]
+    end
+    subgraph CD["cd.yaml (cada merge)"]
+        direction LR
+        I["Imagen con los<br/>modelos del lockfile"] --> R["Firma cosign<br/>y push a ACR"] --> S["Slot staging<br/>+ humo"] --> A{"Aprobación<br/>humana"} --> K["Canary<br/>10 %"] --> P["Producción<br/>100 %"]
+    end
+    subgraph REL["release.yaml (tag vX.Y.Z)"]
+        direction LR
+        E["Etiqueta estable<br/>en ACR"] --> L["PCs locales y<br/>servidores de IPS"]
+    end
+    CI -->|"revisión, aprobaciones y merge"| CD
+    CD -->|"versión probada en producción"| REL
 ```
 
 **Seguridad de la cadena:**
@@ -590,10 +594,10 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    Q1{"¿Hay internet estable y los datos<br/>pueden ir a la nube?"} -->|Sí| A["Modo A · Servicio central"]
-    Q1 -->|No| Q2{"¿La IPS tiene servidor<br/>y varios médicos?"}
+    Q1{"¿Internet estable<br/>y datos a la nube?"} -->|Sí| A["Modo A · Servicio central"]
+    Q1 -->|No| Q2{"¿La IPS tiene<br/>servidor propio?"}
     Q2 -->|Sí| C["Modo C · Servidor de la IPS"]
-    Q2 -->|No| Q3{"¿El PC cumple los<br/>requisitos mínimos (S-06)?"}
+    Q2 -->|No| Q3{"¿El PC cumple<br/>S-06?"}
     Q3 -->|Sí| B["Modo B · Local en el PC"]
     Q3 -->|No| A2["Modo A desde otro equipo<br/>cuando haya conexión"]
 ```
@@ -661,7 +665,7 @@ En el modo A, los eventos van a Application Insights (parte técnica) y a ADLS (
 * **Concept shift:** cambia P(Y|X). Por ejemplo, cambian los criterios diagnósticos, o una nueva variante de un virus hace que los mismos síntomas correspondan a otra enfermedad. Las distribuciones de entrada pueden no cambiar, así que se detecta con el desempeño cuando llegan las etiquetas (capa 5). Mientras tanto, el **desacuerdo del médico** funciona como indicador inmediato.
 
 ```mermaid
-flowchart LR
+flowchart TD
     L["Eventos de predicción<br/>y resúmenes locales"] --> D["DAG monitoreo_diario<br/>(Evidently)"]
     E["Diagnósticos confirmados<br/>(etiquetas tardías)"] --> D
     D --> DB[("PostgreSQL:<br/>métricas")]
@@ -914,6 +918,7 @@ Los niveles de madurez son los de la guía de Google Cloud citada en la sesión 
 ```text
 .
 ├── README.md                      # Esta propuesta (v2.0.0)
+├── CHANGELOG.md                   # Cambios entre la v1.0.0 y la v2.0.0
 ├── diagramas/
 │   ├── pipeline-v2.svg            # Diagrama general (vectorial)
 │   └── pipeline-v2.png            # Diagrama general (imagen)
@@ -922,6 +927,23 @@ Los niveles de madurez son los de la guía de Google Cloud citada en la sesión 
     ├── diagrama_pipeline.svg
     └── diagrama_pipeline.png
 ```
+
+---
+
+## 13. Control de cambios
+
+El detalle de cada cambio está en el **[CHANGELOG](CHANGELOG.md)**, con el motivo y la sección afectada. En resumen:
+
+| Aspecto | v1.0.0 (semana 1) | v2.0.0 (esta propuesta) |
+|---|---|---|
+| Suposiciones | Implícitas | 16 explícitas, con implicación y plan B |
+| Tecnologías | Lista de opciones por etapa | Una elegida por necesidad, justificada, con alternativas descartadas |
+| Uso por el médico | Servicio en línea u *on-premise* | Tres modos con la misma imagen, incluido el PC del médico sin conexión |
+| Ruta de huérfanas | Lista de técnicas posibles | Diseño concreto: B1 (similitud HPO), B2 (detector agrupado) y B3 (ajuste supervisado) |
+| CI/CD | Pasos generales | Cuatro workflows concretos, basados en la unidad 2 |
+| Monitoreo | Tabla de qué monitorear | Siete capas con pruebas, umbrales, alertas, *runbooks* y monitoreo sin conexión |
+| Complejidad | *Feature store*, Kubernetes y LLM sin decidir | Simplificado y justificado; LLM como módulo opcional con LLMOps |
+| Diagrama | Etapas generales | Planos numerados, alineados con las secciones |
 
 ---
 
